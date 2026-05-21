@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Миссия — IT Club Platform</title>
+  <meta name="description" content="Колледж ішіндегі IT Club платформасы." />
+  <style>
+:root{
+  --bg:#050816;
+  --bg2:#0a1024;
+  --panel:rgba(9,14,32,.68);
+  --panel2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.10);
+  --text:#edf4ff;
+  --muted:#a8bad7;
+  --accent:#8b5cf6;
+  --accent2:#22d3ee;
+  --accent3:#34d399;
+  --accent4:#f59e0b;
+  --shadow:0 24px 80px rgba(0,0,0,.38);
+  --radius:28px;
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(139,92,246,.20), transparent 26%),
+    radial-gradient(circle at 90% 0%, rgba(34,211,238,.16), transparent 22%),
+    radial-gradient(circle at 80% 90%, rgba(52,211,153,.10), transparent 24%),
+    linear-gradient(180deg, var(--bg), var(--bg2) 56%, #050816 100%);
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(var(--max), calc(100% - 28px)); margin:0 auto}
+.header{
+  position:sticky; top:0; z-index:60;
+  backdrop-filter:blur(22px);
+  background:rgba(4,8,19,.72);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:14px 0;
+}
+.brand{
+  display:flex; align-items:center; gap:12px; min-width:max-content;
+  font-weight:900; letter-spacing:-.02em;
+}
+.brand .logo{
+  width:46px; height:46px; border-radius:16px;
+  display:grid; place-items:center;
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow:0 16px 40px rgba(139,92,246,.35);
+}
+.brand small{display:block; color:var(--muted); font-weight:650; margin-top:3px}
+.menu{display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px}
+.menu a{
+  padding:10px 14px; border-radius:999px;
+  border:1px solid transparent;
+  color:var(--muted); font-weight:700; font-size:14px;
+  transition:.22s ease;
+}
+.menu a:hover,.menu a.active{
+  background:rgba(255,255,255,.06);
+  border-color:rgba(255,255,255,.08);
+  color:var(--text);
+  transform:translateY(-1px);
+}
+.mobile-toggle{
+  display:none;
+  padding:10px 12px; border-radius:14px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+  color:var(--text);
+}
+.hero{padding:70px 0 26px}
+.hero-grid{
+  display:grid; grid-template-columns:1.12fr .88fr; gap:20px; align-items:stretch;
+}
+.section{padding:26px 0}
+h1,h2,h3,p{margin:0}
+h1{
+  font-size:clamp(2.5rem, 5vw, 5rem);
+  line-height:.98;
+  letter-spacing:-.05em;
+  margin-top:16px;
+}
+h2{
+  font-size:clamp(1.8rem, 3vw, 2.75rem);
+  letter-spacing:-.04em;
+  margin-bottom:12px;
+}
+h3{font-size:1.15rem}
+.lead,.intro,.card p,.muted,.faq p,.feature li,.subtle{color:var(--muted); line-height:1.7}
+.lead{margin-top:18px; max-width:66ch; font-size:clamp(1.01rem,1.55vw,1.18rem)}
+.kicker,.pill,.badge,.small-title{
+  display:inline-flex; align-items:center; gap:8px;
+  border-radius:999px;
+  font-weight:800;
+}
+.kicker{
+  padding:9px 14px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.10);
+  color:#d9e6ff;
+  font-size:13px;
+}
+.actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:14px 20px; border-radius:999px;
+  font-weight:850; border:1px solid rgba(255,255,255,.12);
+  transition:.22s ease;
+}
+.btn.primary{
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow:0 18px 44px rgba(34,211,238,.12);
+}
+.btn.secondary{background:rgba(255,255,255,.06)}
+.btn:hover{transform:translateY(-2px)}
+.tabs{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.tabs a{
+  padding:10px 14px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.04);
+  color:#dce8ff; font-weight:750; font-size:14px;
+}
+.panel,.card,.step,.faq details,.stats-card,.hero-card,.quote{
+  background:linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.hero-card{padding:22px; position:relative; overflow:hidden; min-height:100%}
+.hero-card::before,
+.hero-card::after{
+  content:""; position:absolute; border-radius:50%; filter:blur(2px); pointer-events:none;
+}
+.hero-card::before{
+  width:260px; height:260px; right:-70px; bottom:-90px;
+  background:radial-gradient(circle, rgba(34,211,238,.28), transparent 68%);
+}
+.hero-card::after{
+  width:200px; height:200px; left:-40px; top:-50px;
+  background:radial-gradient(circle, rgba(139,92,246,.22), transparent 68%);
+}
+.dashboard{
+  position:relative; z-index:1;
+  padding:18px;
+  background:rgba(6,10,20,.42);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;
+}
+.dash-top{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  margin-bottom:16px;
+}
+.small-title{
+  font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  color:#cfe0ff;
+}
+.pill,.badge{
+  padding:8px 12px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+  color:#e8f1ff;
+  font-size:12px;
+}
+.progress{
+  height:12px; border-radius:999px;
+  background:rgba(255,255,255,.08);
+  overflow:hidden; margin:12px 0 16px;
+}
+.progress > span{
+  display:block; height:100%;
+  width:78%;
+  border-radius:inherit;
+  background:linear-gradient(90deg, var(--accent3), var(--accent2));
+}
+.grid-2,.grid-3,.grid-4{
+  display:grid; gap:16px; margin-top:20px;
+}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{padding:22px}
+.card h3{margin-bottom:10px}
+.badges,.chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+.stat-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:18px}
+.stat{
+  padding:16px;
+  border-radius:18px;
+  background:rgba(7,12,22,.42);
+  border:1px solid rgba(255,255,255,.08);
+}
+.stat strong{display:block; font-size:1.7rem; margin-bottom:4px}
+.stat span{color:var(--muted); font-size:.92rem; line-height:1.45}
+.section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:8px}
+.section-title p{max-width:68ch}
+.step{
+  display:grid;
+  grid-template-columns:72px 1fr;
+  gap:16px;
+  padding:18px 20px;
+}
+.step .num{
+  width:56px; height:56px; border-radius:18px; display:grid; place-items:center;
+  font-weight:900;
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+}
+.faq details{padding:18px 20px}
+.faq details+details{margin-top:12px}
+.faq summary{cursor:pointer; font-weight:850}
+.form{display:grid; gap:12px}
+input,textarea,select{
+  width:100%; padding:14px 16px; border-radius:16px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(7,12,22,.58);
+  color:var(--text); outline:none;
+}
+textarea{min-height:140px; resize:vertical}
+.footer{
+  margin-top:48px; padding:28px 0 44px;
+  border-top:1px solid rgba(255,255,255,.08);
+  color:var(--muted);
+}
+.footer-grid{
+  display:grid; grid-template-columns:1.2fr .8fr .8fr; gap:16px;
+}
+.footer-grid a{display:block; padding:5px 0; color:var(--muted)}
+.footer-grid a:hover{color:var(--text)}
+.quote{
+  padding:18px 20px;
+  border-left:4px solid var(--accent2);
+}
+.reveal{opacity:0; transform:translateY(16px); transition:.7s ease}
+.reveal.visible{opacity:1; transform:translateY(0)}
+.timeline{display:grid; gap:14px; margin-top:20px}
+.bullets{display:grid; gap:10px; margin-top:12px}
+.bullet{
+  display:flex; gap:10px; align-items:flex-start;
+  padding:12px 14px; border-radius:16px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.07);
+}
+.bullet i{
+  width:28px; height:28px; border-radius:10px; flex:0 0 28px;
+  display:grid; place-items:center;
+  background:linear-gradient(135deg, rgba(139,92,246,.95), rgba(34,211,238,.9));
+  font-style:normal; font-weight:900;
+}
+.center{text-align:center}
+.hero-visual{
+  display:grid; gap:14px;
+}
+.orb{
+  padding:18px; border-radius:28px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(139,92,246,.24), transparent 28%),
+    radial-gradient(circle at 80% 20%, rgba(34,211,238,.20), transparent 24%),
+    radial-gradient(circle at 50% 80%, rgba(52,211,153,.14), transparent 22%),
+    linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.08);
+  min-height:220px;
+  display:grid;
+  align-content:end;
+}
+.orb .ring{
+  width:180px; height:180px; border-radius:50%;
+  margin-left:auto; margin-right:auto;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow: inset 0 0 40px rgba(34,211,238,.12), 0 0 90px rgba(139,92,246,.18);
+  position:relative;
+}
+.orb .ring::after{
+  content:""; position:absolute; inset:22px;
+  border-radius:50%;
+  border:1px dashed rgba(255,255,255,.16);
+}
+.orb .caption{margin-top:16px; color:var(--muted); line-height:1.6}
+.count{
+  font-size:2rem; font-weight:900; letter-spacing:-.04em;
+}
+.menu-btn{display:none}
+@media (max-width: 980px){
+  .hero-grid,.grid-2,.grid-3,.grid-4,.footer-grid{grid-template-columns:1fr}
+  .menu{display:none}
+  .menu.open{display:flex; width:100%; padding-bottom:10px}
+  .menu-btn{display:inline-flex}
+  .nav{flex-wrap:wrap; align-items:flex-start}
+  .hero{padding-top:44px}
+}
+@media (max-width: 560px){
+  .container{width:min(var(--max), calc(100% - 20px))}
+  .step{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+  h1{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="logo">⚡</span>
+      <span>IT Club Platform<small>Колледж ішіндегі цифрлық экожүйе</small></span>
+    </a>
+    <button class="mobile-toggle menu-btn" data-menu-toggle>Меню</button>
+    <nav class="menu" data-menu>
+      <a href="index.html">Басты бет</a>
+      <a href="about.html">Миссия</a>
+      <a href="students.html">Студенттер</a>
+      <a href="teachers.html">Оқытушылар</a>
+      <a href="platform.html">Платформа</a>
+      <a href="projects.html">Проекттер</a>
+      <a href="hackathons.html">Хакатон</a>
+      <a href="roadmap.html">Жоспар</a>
+      <a href="contact.html">Байланыс</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="reveal">
+      <span class="kicker">🧭 Миссия және құндылық</span>
+      <h1>IT Club не үшін керек?</h1>
+      <p class="lead">Бұл клуб студенттерді технологияға тарту, тәжірибені күшейту және колледж ішінде нақты digital culture қалыптастыру үшін жасалады.</p>
+      <div class="actions">
+        <a class="btn primary" href="contact.html">Тіркелу</a>
+        <a class="btn secondary" href="index.html">Басты бет</a>
+      </div>
+      <div class="tabs">
+        <a href="about.html">Миссия</a>
+        <a href="students.html">Студенттер</a>
+        <a href="teachers.html">Оқытушылар</a>
+        <a href="platform.html">Платформа</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-card">
+        <div class="orb">
+          <div class="ring"></div>
+          <div class="caption">
+            Бұл клуб студенттерді технологияға тарту, тәжірибені күшейту және колледж ішінде нақты digital culture қалыптастыру үшін жасалады.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-title">
+    <div>
+      <h2>Миссия, мақсат және әсері</h2>
+    </div>
+  </div>
+  
+<div class="grid-2">
+  <div class="card">
+    <h3>Негізгі миссия</h3>
+    <p>Студенттерге тек теория емес, нақты цифрлық ортада тәжірибе жасауға мүмкіндік беретін өзара байланысқан экожүйе қалыптастыру.</p>
+    <div class="bullets">
+      <div class="bullet"><i>✓</i><div><b>Vibe coding үйрету</b><div class="subtle">Жылдам прототип, логикалық ойлау, өнім құру.</div></div></div>
+      <div class="bullet"><i>✓</i><div><b>Real project жасау</b><div class="subtle">Нақты тапсырма, нақты нәтиже.</div></div></div>
+      <div class="bullet"><i>✓</i><div><b>Командалық жұмыс</b><div class="subtle">Әр студент өз рөлін түсінеді.</div></div></div>
+      <div class="bullet"><i>✓</i><div><b>Хакатонға дайындық</b><div class="subtle">Ірі жарыстарға мықты база.</div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Неге колледжге пайдалы?</h3>
+    <p>Клуб колледждің цифрлық имиджін күшейтеді және оны жай оқу орны емес, заманауи практикалық орта ретінде көрсетеді.</p>
+    <div class="stat-grid">
+      <div class="stat"><strong>↑</strong><span>брендтің күшеюі</span></div>
+      <div class="stat"><strong>↑</strong><span>талапкер қызығушылығы</span></div>
+      <div class="stat"><strong>↑</strong><span>әлеуметтік контент</span></div>
+      <div class="stat"><strong>↑</strong><span>серіктестік әлеуеті</span></div>
+    </div>
+  </div>
+</div>
+<div class="quote" style="margin-top:16px">
+  <div class="small-title">Басты идея</div>
+  <p style="margin-top:8px">Студент IT Club-қа “міндет болғандықтан” емес, “өзін дамыту, тәжірибе алу және нақты IT әлеміне жақындау үшін” қатысады.</p>
+</div>
+
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="small-title">IT Club Platform</div>
+      <p>Колледжге арналған заманауи IT қауымдастық: оқу, практика, real project, хакатон және growth.</p>
+    </div>
+    <div>
+      <div class="small-title">Бөлімдер</div>
+      <a href="students.html">Студенттерге пайдасы</a>
+      <a href="teachers.html">Оқытушыларға пайдасы</a>
+      <a href="projects.html">Ақылы проекттер</a>
+    </div>
+    <div>
+      <div class="small-title">Жылдам сілтемелер</div>
+      <a href="platform.html">Digital platform</a>
+      <a href="hackathons.html">Хакатонға дайындық</a>
+      <a href="contact.html">Тіркелу</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const menu = document.querySelector('[data-menu]');
+  if (toggle && menu){
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+  }
+  const path = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('.menu a').forEach(a=>{
+    if(a.getAttribute('href') === path) a.classList.add('active');
+  });
+
+  const observe = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.14 });
+  document.querySelectorAll('.reveal').forEach(el=>observe.observe(el));
+
+  document.querySelectorAll('[data-counter]').forEach(el=>{
+    const target = parseInt(el.dataset.counter, 10) || 0;
+    let started = false;
+    const run = ()=>{
+      if(started) return;
+      started = true;
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 60));
+      const timer = setInterval(()=>{
+        cur += step;
+        if(cur >= target){
+          cur = target;
+          clearInterval(timer);
+        }
+        el.textContent = cur;
+      }, 18);
+    };
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{ if(entry.isIntersecting) run(); });
+    }, { threshold: 0.5 });
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
